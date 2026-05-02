@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>STA Analyzer</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+        pre {
+            background: #111;
+            color: #0f0;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Static Timing Analysis Tool</h1>
+
+    <label>Clock:</label>
+    <input type="number" id="clock" value="3">
+
+    <label>Skew:</label>
+    <input type="number" id="skew" value="0">
+
+    <br><br>
+
+    <button onclick="runAnalysis()">Run Analysis</button>
+
+    <pre id="output"></pre>
+
+    <img id="graph" style="margin-top:20px; max-width:100%;">
+
+    <script>
+    async function runAnalysis() {
+    const clock = document.getElementById("clock").value;
+    const skew = document.getElementById("skew").value;
+
+    const url = `http://127.0.0.1:8000/analyze?clock=${clock}&skew=${skew}`;
+
+    const res = await fetch(url);
+    const data = await res.json();
+
+    // Show JSON
+    document.getElementById("output").innerText =
+        JSON.stringify(data, null, 2);
+
+    // Show graph
+    const img = document.getElementById("graph");
+    img.src = "";
+    img.src = "data:image/png;base64," + data.graph;
+    }
+    </script>
+
+</body>
+</html>
